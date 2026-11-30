@@ -156,6 +156,11 @@ function M.is_disarmed(unit)    return M.has_mod_any(unit, PAT_DISARM) end
 function M.is_ethereal(unit)    return M.has_mod_any(unit, PAT_ETHEREAL) end
 function M.is_channeling(unit)  return (unit and unit.is_channeling == true) or M.has_mod_any(unit, PAT_CHANNEL) end
 
+M.has_modifier    = M.has_mod
+M.is_invisible    = M.is_invis
+M.is_invulnerable = M.is_invuln
+M.is_magic_immune = M.is_bkb
+
 function M.has_aegis(unit)
     return M.get_item(unit, "item_aegis", false) ~= nil or M.has_mod(unit, "modifier_aegis_regen") ~= nil
 end
