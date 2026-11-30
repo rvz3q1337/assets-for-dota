@@ -1,7 +1,6 @@
 -- @name: Hero & Unit State
 -- @type: Lib
--- @desc: Инспектор состояния юнитов: баффы, дебаффы, иммуны, способности, предметы и саммоны
--- @author: Ritmada
+-- @author: Shadowraze
 
 local M = {}
 
@@ -218,14 +217,20 @@ end
 function M.find_tempest_double(me, heroes)
     if not me then return nil end
     local list = heroes or (Heroes and Heroes.GetAll and Heroes.GetAll()) or {}
+    local fallback = nil
     for _, h in ipairs(list) do
         if h and h.is_alive and h.index ~= me.index and h.team == me.team and h.name == "npc_dota_hero_arc_warden" then
-            if M.has_mod(h, "modifier_arc_warden_tempest_double") then
-                return h
+            if not M.has_mod(h, "modifier_illusion") then
+                if M.has_mod(h, "modifier_arc_warden_tempest_double") then
+                    return h
+                end
+                if not fallback then
+                    fallback = h
+                end
             end
         end
     end
-    return nil
+    return fallback
 end
 
 function M.find_illusions(me, same_name_only, heroes)
@@ -234,7 +239,9 @@ function M.find_illusions(me, same_name_only, heroes)
     local out = {}
     for _, h in ipairs(list) do
         if h and h.is_alive and h.index ~= me.index and h.team == me.team and h.is_illusion then
-            if not M.has_mod(h, "modifier_arc_warden_tempest_double") then
+            local is_real_illu = M.has_mod(h, "modifier_illusion") ~= nil
+                or (h.name ~= "npc_dota_hero_arc_warden" and h.name ~= "npc_dota_hero_meepo")
+            if is_real_illu and not M.has_mod(h, "modifier_arc_warden_tempest_double") and not M.has_mod(h, "modifier_meepo_divided_we_stand") then
                 if not same_name_only or h.name == me.name then
                     out[#out + 1] = h
                 end
@@ -256,6 +263,70 @@ function M.find_summons(me, name_substr, creeps)
         end
     end
     return out
+end
+
+function M.new_cyclone_tracker()
+    local tr = { active = {}, pending = {} }
+    local CYCLONE_MODS = { "modifier_eul_cyclone", "modifier_wind_waker", "modifier_invoker_tornado" }
+
+    function tr:track_cast(me, tgt, item_name, now)
+        if not tgt or not tgt.index then return end
+        local t = now or (Game and Game.Time and Game.Time()) or os.clock()
+        self.pending[tgt.index] = {
+            item   = item_name or "item_cyclone",
+            cast_t = t,
+            dur    = 2.5,
+        }
+    end
+
+    function tr:is_pending(idx)
+        return idx ~= nil and self.pending[idx] ~= nil
+    end
+
+    function tr:update(me, heroes, now)
+        local t = now or (Game and Game.Time and Game.Time()) or os.clock()
+        for _, h in ipairs(heroes or {}) do
+            if h and h.index then
+                local rem = M.max_mod_remaining(h, CYCLONE_MODS, true)
+                if rem > 0 then
+                    self.active[h.index] = t + rem
+                    self.pending[h.index] = nil
+                elseif self.active[h.index] and t > self.active[h.index] + 0.15 then
+                    self.active[h.index] = nil
+                end
+            end
+        end
+        for idx, p in pairs(self.pending) do
+            if (t - p.cast_t) > 1.2 then
+                self.pending[idx] = nil
+            elseif me then
+                local it = M.get_item(me, p.item, false)
+                if it and (it.cooldown or 0) > 0 then
+                    if not self.active[idx] then
+                        self.active[idx] = t + p.dur
+                    end
+                    self.pending[idx] = nil
+                end
+            end
+        end
+    end
+
+    function tr:remaining(me, tgt, now)
+        if not tgt or not tgt.index then return false, 0 end
+        local t = now or (Game and Game.Time and Game.Time()) or os.clock()
+        local mod_rem = M.max_mod_remaining(tgt, CYCLONE_MODS, true)
+        if mod_rem > 0 then
+            self.active[tgt.index] = t + mod_rem
+            return true, mod_rem
+        end
+        local end_t = self.active[tgt.index]
+        if end_t and end_t > t then
+            return true, end_t - t
+        end
+        return false, 0
+    end
+
+    return tr
 end
 
 return M

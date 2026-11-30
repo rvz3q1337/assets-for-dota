@@ -119,8 +119,8 @@
     {
       "path": "dota/scripts/libs/hero_state.lua",
       "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/hero_state.lua",
-      "sha256": "6af467ebd909067d592bb00b84ce6a715a2ccf699af2605781b515f29364be0d",
-      "size": 9765
+      "sha256": "e850b68d267d20695cd98a792c1ddf2e01bddd790c9944f1b8d42bcd230225cc",
+      "size": 12280
     },
     {
       "path": "dota/scripts/libs/hud.lua",
