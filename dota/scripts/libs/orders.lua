@@ -164,6 +164,26 @@ function M.move(unit, x, y, z, min_gap, queue)
     return true
 end
 
+function M.face_pos(unit, tx, ty, tz, step_dist, min_gap)
+    local ok, now, id = M.can_send(unit, min_gap or 0.04)
+    if not ok or not unit or not Order then return false end
+    local ux, uy = unit.origin_x or 0, unit.origin_y or 0
+    local dx, dy = (tx or ux) - ux, (ty or uy) - uy
+    local d = math.sqrt(dx * dx + dy * dy)
+    if d < 1e-3 then return false end
+    local step = step_dist or 36
+    local mx, my = ux + (dx / d) * step, uy + (dy / d) * step
+    if Order.MoveToDirection then
+        Order.MoveToDirection(mx, my, tz or unit.origin_z or 256, false, id)
+    elseif Order.MoveTo then
+        Order.MoveTo(mx, my, tz or unit.origin_z or 256, false, id)
+    else
+        return false
+    end
+    mark(id, now)
+    return true
+end
+
 function M.stop(unit)
     local id = uid_of(unit)
     if Order and Order.Stop then

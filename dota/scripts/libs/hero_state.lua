@@ -67,6 +67,40 @@ function M.get_ability(unit, name)
     return nil
 end
 
+function M.ability_name(unit, ab_idx)
+    if not unit or not ab_idx or ab_idx <= 0 then return nil end
+    if unit.abilities then
+        for _, ab in ipairs(unit.abilities) do
+            if ab.index == ab_idx then return ab.name end
+        end
+    end
+    if unit.items then
+        for _, it in ipairs(unit.items) do
+            if it.index == ab_idx then return it.name end
+        end
+    end
+    return nil
+end
+
+function M.cast_time(unit, ab_name, base_ct, extra_pcts, now)
+    local ct = tonumber(base_ct) or 0.3
+    if not unit then return ct end
+    local pct = 0
+    if M.has_mod_any(unit, { "nevermore_frenzy", "frenzy" }) then
+        pct = pct + 30
+    end
+    if M.has_mod(unit, "modifier_item_arcane_blink_buff") then
+        pct = pct + 50
+    end
+    if type(extra_pcts) == "table" then
+        for _, v in ipairs(extra_pcts) do
+            pct = pct + (tonumber(v) or 0)
+        end
+    end
+    local mult = math.max(0.25, 1.0 - (pct * 0.01))
+    return ct * mult
+end
+
 function M.is_ability_ready(unit, ab)
     if not unit or not ab then return false end
     if (ab.level or 0) <= 0 then return false end

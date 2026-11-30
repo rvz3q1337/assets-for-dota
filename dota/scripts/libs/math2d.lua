@@ -38,6 +38,48 @@ function M.angle_to(x1, y1, x2, y2)
     return math.atan2((y2 or 0) - (y1 or 0), (x2 or 0) - (x1 or 0))
 end
 
+function M.forward_vec(unit)
+    if not unit then return 1, 0 end
+    if unit.yaw_deg ~= nil then
+        local r = math.rad(unit.yaw_deg)
+        return math.cos(r), math.sin(r)
+    end
+    if unit.index and entity and entity.LookupByIndex then
+        local ok, ent = pcall(entity.LookupByIndex, unit.index)
+        if ok and ent then
+            if ent.GetForward then
+                local ok2, f = pcall(function() return ent:GetForward() end)
+                if ok2 and f then
+                    local fx, fy = f.x or f[1], f.y or f[2]
+                    if fx and fy then
+                        local len = math.sqrt(fx * fx + fy * fy)
+                        if len > 1e-4 then return fx / len, fy / len end
+                    end
+                end
+            end
+            if ent.GetAbsAngles then
+                local ok3, ang = pcall(function() return ent:GetAbsAngles() end)
+                if ok3 and ang then
+                    local r = math.rad(ang.y or ang[2] or 0)
+                    return math.cos(r), math.sin(r)
+                end
+            end
+        end
+    end
+    return 1, 0
+end
+
+function M.is_facing(unit, tx, ty, tol_deg)
+    if not unit or not tx or not ty then return true end
+    local dx, dy = tx - (unit.origin_x or 0), ty - (unit.origin_y or 0)
+    local d = math.sqrt(dx * dx + dy * dy)
+    if d < 1e-3 then return true end
+    local fx, fy = M.forward_vec(unit)
+    local dot = M.clamp((fx * dx + fy * dy) / d, -1.0, 1.0)
+    local diff_deg = math.deg(math.acos(dot))
+    return diff_deg <= (tol_deg or 15)
+end
+
 function M.cursor_world(ref_z, fallback_x, fallback_y)
     local mx, my = 960, 540
     if ui and ui.GetCursorPosition then
