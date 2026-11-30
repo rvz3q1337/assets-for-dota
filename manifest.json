@@ -169,6 +169,12 @@
       "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/LUA_API.md",
       "sha256": "a42d5036de5fa9732ed63b38fa0aca9e724b0bb3ca7894285022559228a456af",
       "size": 36101
+    },
+    {
+      "path": "dota/assets/ui_icons.bin",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/assets/ui_icons.bin",
+      "sha256": "6897da7f9a3ab15dfe145d831d960dc2562ce539d406ad9070b1a419a92655cc",
+      "size": 13320921
     }
   ]
 }
