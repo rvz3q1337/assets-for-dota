@@ -165,10 +165,64 @@
       "size": 23277
     },
     {
+      "path": "dota/scripts/libs/DataAbilities.lua",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/DataAbilities.lua",
+      "sha256": "e8de4aca7bca51993c3fd1ac3d4e63aa710ea8bee07c7f1e5633a72918adfcac",
+      "size": 2610
+    },
+    {
+      "path": "dota/scripts/libs/DataAbilityID.lua",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/DataAbilityID.lua",
+      "sha256": "2d4452d9389691e19a85901aeb9da2713d2ba3b26a5c7d2a4ab62fa4ed0863b7",
+      "size": 1480
+    },
+    {
+      "path": "dota/scripts/libs/DataItems.lua",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/DataItems.lua",
+      "sha256": "d79af69a17f25f61bbbe964c27f8d6f4e1340be79412e5397c5e928eb259fe70",
+      "size": 697
+    },
+    {
+      "path": "dota/scripts/libs/DataUnits.lua",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/DataUnits.lua",
+      "sha256": "513fd7fee6038581eab569ccb47218e41e05cea0d7d359c6374321d2de224d93",
+      "size": 396
+    },
+    {
+      "path": "dota/scripts/libs/ffi_net.lua",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/ffi_net.lua",
+      "sha256": "8b6c7a94c6ad1a049e6ac1be255511d1e9494034c889654d67a5ad37738eee22",
+      "size": 7775
+    },
+    {
+      "path": "dota/scripts/libs/hero_template.lua",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/hero_template.lua",
+      "sha256": "a4e4cc45030b7c6570288103dea6e4a943625b119a8fa386171cbab040bda3c8",
+      "size": 15845
+    },
+    {
+      "path": "dota/scripts/libs/messages.lua",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/messages.lua",
+      "sha256": "b2333f6d4b00ef64c26d730874bb874de38f5ac575422080c15c1c094c45b573",
+      "size": 17747
+    },
+    {
+      "path": "dota/scripts/libs/sr_compat.lua",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/sr_compat.lua",
+      "sha256": "47fb71d93232c3e63b652bcd19d7fa45768fd50ec195ea7d272eeaea8b8d99ed",
+      "size": 35380
+    },
+    {
+      "path": "dota/scripts/libs/ui_icons.lua",
+      "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/scripts/libs/ui_icons.lua",
+      "sha256": "02229a4abf66729ce897f707bbb4842f8b21f0f51164d867577f9e988dfa38f8",
+      "size": 3051
+    },
+    {
       "path": "dota/LUA_API.md",
       "url": "https://raw.githubusercontent.com/rvz3q1337/assets-for-dota/main/dota/LUA_API.md",
-      "sha256": "a42d5036de5fa9732ed63b38fa0aca9e724b0bb3ca7894285022559228a456af",
-      "size": 36101
+      "sha256": "95023204050bf7df7dc3e502cb21c2a4c390f1d843735b91e7f2e57152ff71b2",
+      "size": 40196
     },
     {
       "path": "dota/assets/ui_icons.bin",
